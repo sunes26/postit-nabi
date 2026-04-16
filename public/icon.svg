@@ -1,0 +1,27 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 하늘색 배경 -->
+  <rect width="512" height="512" fill="#87CEEB" rx="100"/>
+
+  <!-- 나비 왼쪽 날개 -->
+  <path d="M200 180 C 100 80, 80 120, 100 200 C 80 280, 100 320, 200 280" fill="#FF69B4" opacity="0.9"/>
+
+  <!-- 나비 오른쪽 날개 -->
+  <path d="M312 180 C 412 80, 432 120, 412 200 C 432 280, 412 320, 312 280" fill="#FF1493" opacity="0.95"/>
+
+  <!-- 나비 몸통 -->
+  <ellipse cx="256" cy="230" rx="12" ry="60" fill="#333"/>
+
+  <!-- 나비 머리 -->
+  <circle cx="256" cy="160" r="16" fill="#333"/>
+
+  <!-- 더듬이 왼쪽 -->
+  <path d="M248 150 Q 240 130, 235 120" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="235" cy="120" r="4" fill="#333"/>
+
+  <!-- 더듬이 오른쪽 -->
+  <path d="M264 150 Q 272 130, 277 120" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="277" cy="120" r="4" fill="#333"/>
+
+  <!-- 하단 텍스트 -->
+  <text x="256" y="400" font-family="Arial, sans-serif" font-size="80" font-weight="bold" fill="white" text-anchor="middle">나비</text>
+</svg>

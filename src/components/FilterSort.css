@@ -1,0 +1,112 @@
+.filter-sort-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 15px 25px;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.sort-section {
+  display: flex;
+  gap: 8px;
+}
+
+.sort-btn {
+  padding: 8px 20px;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #666;
+}
+
+.sort-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+  transform: translateY(-2px);
+}
+
+.sort-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+  color: white;
+}
+
+.color-filter-section {
+  display: flex;
+  gap: 8px;
+  padding-left: 20px;
+  border-left: 2px solid #eee;
+}
+
+.color-filter-btn {
+  width: 40px;
+  height: 40px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.color-filter-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.color-filter-btn.active {
+  border-color: #333;
+  transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* 전체 버튼은 텍스트 보이기 */
+.color-filter-btn[title="전체"] {
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  width: 50px;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .filter-sort-container {
+    top: 10px;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 20px;
+    border-radius: 20px;
+  }
+
+  .color-filter-section {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 12px;
+    border-top: 2px solid #eee;
+    justify-content: center;
+  }
+
+  .sort-section {
+    justify-content: center;
+  }
+
+  .color-filter-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .color-filter-btn[title="전체"] {
+    width: 45px;
+  }
+}

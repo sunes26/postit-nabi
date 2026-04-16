@@ -1,0 +1,203 @@
+.postit-form-container {
+  position: relative;
+  z-index: 100;
+}
+
+.postit-paper {
+  width: 400px;
+  padding: 28px 24px 24px 24px;
+  border-radius: 0;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.12),
+    0 2px 4px rgba(0, 0, 0, 0.08),
+    0 6px 12px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease;
+  position: relative;
+
+  /* 종이 질감 */
+  background-image:
+    linear-gradient(90deg, transparent 0%, transparent calc(100% - 1px), rgba(0,0,0,0.02) calc(100% - 1px)),
+    linear-gradient(180deg, transparent 0%, transparent calc(100% - 1px), rgba(0,0,0,0.02) calc(100% - 1px));
+  background-size: 20px 20px;
+}
+
+/* 상단 접착 부분 */
+.postit-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.03)
+  );
+}
+
+/* 오른쪽 하단 모서리 말림 */
+.postit-paper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    rgba(0, 0, 0, 0.03) 50%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.postit-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #333;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.postit-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  font-family: inherit;
+  color: #333;
+  outline: none;
+  position: relative;
+  z-index: 1;
+}
+
+.postit-textarea::placeholder {
+  color: rgba(51, 51, 51, 0.5);
+}
+
+.nickname-input-wrapper {
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.nickname-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.nickname-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 2px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #333;
+  outline: none;
+}
+
+.nickname-input::placeholder {
+  color: rgba(51, 51, 51, 0.5);
+  font-size: 12px;
+}
+
+.nickname-char-count {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #666;
+  text-align: right;
+}
+
+.postit-footer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.color-picker {
+  display: flex;
+  gap: 8px;
+}
+
+.color-btn {
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.color-btn:hover {
+  transform: scale(1.1);
+}
+
+.color-btn.active {
+  border-color: #333;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+.postit-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.char-count {
+  font-size: 12px;
+  color: #666;
+}
+
+.fly-btn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);
+}
+
+.fly-btn:hover:not(:disabled) {
+  box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+}
+
+.fly-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .postit-paper {
+    width: calc(100vw - 40px);
+    max-width: 400px;
+  }
+
+  .postit-form-container {
+    bottom: 20px;
+  }
+}

@@ -1,0 +1,394 @@
+.home-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: background 2s ease;
+}
+
+/* 낮 하늘 (기본) */
+.home-container.day {
+  background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 30%, #B0E2F0 60%, #C8EEF8 100%);
+}
+
+/* 아침 하늘 */
+.home-container.morning {
+  background: linear-gradient(to bottom, #FFB6C1 0%, #FFC8D3 20%, #FFE4E1 40%, #87CEEB 70%, #B0E2F0 100%);
+}
+
+/* 저녁 하늘 */
+.home-container.evening {
+  background: linear-gradient(to bottom, #FF6B6B 0%, #FF8E53 20%, #FFA07A 40%, #FFB86C 60%, #87CEEB 80%, #5B9BD5 100%);
+}
+
+/* 밤 하늘 */
+.home-container.night {
+  background: linear-gradient(to bottom, #0B1026 0%, #1A1F3A 30%, #2E3A59 60%, #3D4F7D 100%);
+}
+
+/* 배경 구름들 */
+.home-container::before,
+.home-container::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 100px;
+  animation: float-slow 20s ease-in-out infinite;
+}
+
+.home-container::before {
+  width: 200px;
+  height: 80px;
+  top: 15%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.home-container::after {
+  width: 250px;
+  height: 100px;
+  top: 60%;
+  right: 15%;
+  animation-delay: 5s;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+  z-index: 10;
+}
+
+.home-icon {
+  margin-bottom: 40px;
+}
+
+.paper-plane-icon {
+  animation: bounce-gentle 2s ease-in-out infinite;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+}
+
+@keyframes bounce-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(-5deg);
+  }
+}
+
+.home-title {
+  font-size: 56px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 24px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  letter-spacing: -1px;
+}
+
+.home-subtitle {
+  font-size: 22px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 48px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.home-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.btn-write,
+.btn-sky {
+  padding: 16px 40px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-write {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-write:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.btn-sky {
+  background: white;
+  color: #667eea;
+}
+
+.btn-sky:hover {
+  background: #f0f4ff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* 통계 섹션 */
+.stats-section {
+  margin: 32px 0;
+  padding: 24px 32px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.stats-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 4px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 사용 가이드 섹션 */
+.guide-section {
+  margin: 24px 0;
+  padding: 24px 32px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.guide-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 나비 애니메이션 컨테이너 */
+.butterflies {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 구름 애니메이션 */
+.clouds-home {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud-home {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 100px;
+  animation: drift-cloud 30s linear infinite;
+}
+
+.cloud-home-1 {
+  width: 150px;
+  height: 60px;
+  top: 20%;
+  left: -200px;
+  animation-duration: 35s;
+}
+
+.cloud-home-2 {
+  width: 200px;
+  height: 80px;
+  top: 50%;
+  left: -250px;
+  animation-duration: 45s;
+  animation-delay: 10s;
+}
+
+.cloud-home-3 {
+  width: 120px;
+  height: 50px;
+  top: 70%;
+  left: -150px;
+  animation-duration: 40s;
+  animation-delay: 20s;
+}
+
+@keyframes drift-cloud {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(100vw + 300px));
+  }
+}
+
+/* 별 애니메이션 */
+.stars-home {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.star-home {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .home-title {
+    font-size: 36px;
+  }
+
+  .home-subtitle {
+    font-size: 16px;
+    padding: 0 20px;
+  }
+
+  .stats-section,
+  .guide-section {
+    padding: 20px 24px;
+    margin: 16px 20px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+
+  .guide-title,
+  .stats-title {
+    font-size: 16px;
+  }
+
+  .step-text {
+    font-size: 13px;
+  }
+
+  .home-buttons {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .btn-write,
+  .btn-sky {
+    width: 100%;
+    padding: 14px 32px;
+    font-size: 16px;
+  }
+
+  .paper-plane-icon {
+    width: 80px;
+    height: 80px;
+  }
+}

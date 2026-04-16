@@ -1,0 +1,211 @@
+.sky-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.sky-background {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: background 2s ease;
+}
+
+/* 낮 하늘 (기본) */
+.sky-background.day {
+  background: linear-gradient(to bottom,
+    #87CEEB 0%,
+    #98D8E8 30%,
+    #B0E2F0 60%,
+    #C8EEF8 100%
+  );
+}
+
+/* 아침 하늘 */
+.sky-background.morning {
+  background: linear-gradient(to bottom,
+    #FFB6C1 0%,
+    #FFC8D3 20%,
+    #FFE4E1 40%,
+    #87CEEB 70%,
+    #B0E2F0 100%
+  );
+}
+
+/* 저녁 하늘 */
+.sky-background.evening {
+  background: linear-gradient(to bottom,
+    #FF6B6B 0%,
+    #FF8E53 20%,
+    #FFA07A 40%,
+    #FFB86C 60%,
+    #87CEEB 80%,
+    #5B9BD5 100%
+  );
+}
+
+/* 밤 하늘 */
+.sky-background.night {
+  background: linear-gradient(to bottom,
+    #0B1026 0%,
+    #1A1F3A 30%,
+    #2E3A59 60%,
+    #3D4F7D 100%
+  );
+}
+
+/* 별 애니메이션 */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* 구름 애니메이션 */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 100px;
+  opacity: 0.6;
+  transition: opacity 2s ease;
+}
+
+/* 밤에는 구름을 더 어둡게 */
+.sky-background.night .cloud {
+  background: rgba(200, 200, 200, 0.3);
+  opacity: 0.3;
+}
+
+.sky-background.night .cloud::before,
+.sky-background.night .cloud::after {
+  background: rgba(200, 200, 200, 0.3);
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 100px;
+}
+
+.cloud-1 {
+  width: 200px;
+  height: 60px;
+  top: 15%;
+  left: -200px;
+  animation: float-cloud-1 60s linear infinite;
+}
+
+.cloud-1::before {
+  width: 100px;
+  height: 80px;
+  top: -40px;
+  left: 30px;
+}
+
+.cloud-1::after {
+  width: 120px;
+  height: 70px;
+  top: -30px;
+  right: 30px;
+}
+
+.cloud-2 {
+  width: 180px;
+  height: 50px;
+  top: 40%;
+  left: -180px;
+  animation: float-cloud-2 50s linear infinite;
+  animation-delay: 10s;
+}
+
+.cloud-2::before {
+  width: 90px;
+  height: 70px;
+  top: -35px;
+  left: 25px;
+}
+
+.cloud-2::after {
+  width: 110px;
+  height: 60px;
+  top: -25px;
+  right: 25px;
+}
+
+.cloud-3 {
+  width: 220px;
+  height: 70px;
+  top: 65%;
+  left: -220px;
+  animation: float-cloud-3 70s linear infinite;
+  animation-delay: 20s;
+}
+
+.cloud-3::before {
+  width: 110px;
+  height: 90px;
+  top: -45px;
+  left: 35px;
+}
+
+.cloud-3::after {
+  width: 130px;
+  height: 80px;
+  top: -35px;
+  right: 35px;
+}
+
+@keyframes float-cloud-1 {
+  0% {
+    left: -200px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes float-cloud-2 {
+  0% {
+    left: -180px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes float-cloud-3 {
+  0% {
+    left: -220px;
+  }
+  100% {
+    left: 100%;
+  }
+}

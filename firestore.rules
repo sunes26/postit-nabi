@@ -1,0 +1,80 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 헬퍼 함수: 텍스트 길이 검증
+    function isValidText(text) {
+      return text is string && text.size() > 0 && text.size() <= 200;
+    }
+
+    // 헬퍼 함수: 색상 유효성 검증
+    function isValidColor(color) {
+      return color is string && color.matches('#[0-9A-Fa-f]{6}');
+    }
+
+    // 헬퍼 함수: 좋아요 수 검증
+    function isValidLikes(likes) {
+      return likes is int && likes >= 0;
+    }
+
+    // 헬퍼 함수: 댓글 배열 검증
+    function isValidComments(comments) {
+      return comments is list && comments.size() <= 100;
+    }
+
+    // 헬퍼 함수: 신고 횟수 검증
+    function isValidReportCount(count) {
+      return count is int && count >= 0 && count <= 1000;
+    }
+
+    // 포스트잇 컬렉션 규칙
+    match /postits/{postitId} {
+      // 읽기: 누구나 가능 (익명 포함)
+      allow read: if true;
+
+      // 생성: 누구나 가능, 하지만 데이터 검증 필수
+      allow create: if
+        isValidText(request.resource.data.text) &&
+        isValidColor(request.resource.data.color) &&
+        request.resource.data.createdAt is timestamp &&
+        isValidLikes(request.resource.data.likes) &&
+        request.resource.data.likes == 0 &&
+        isValidComments(request.resource.data.keys().hasAll(['comments']) ? request.resource.data.comments : []) &&
+        // 신고 횟수는 초기값 0 또는 없어야 함
+        (!request.resource.data.keys().hasAll(['reportCount']) || request.resource.data.reportCount == 0) &&
+        // 닉네임은 선택사항
+        (!request.resource.data.keys().hasAll(['nickname']) ||
+         (request.resource.data.nickname is string && request.resource.data.nickname.size() <= 50));
+
+      // 수정: 좋아요, 댓글, 신고만 가능
+      allow update: if
+        // 좋아요만 업데이트 (increment 사용)
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])) ||
+        // 댓글만 추가
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['comments']) &&
+         isValidComments(request.resource.data.comments) &&
+         request.resource.data.comments.size() == resource.data.comments.size() + 1) ||
+        // 신고만 증가 또는 리셋
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reportCount']) &&
+         (request.resource.data.reportCount == resource.data.reportCount + 1 ||
+          request.resource.data.reportCount == 0) &&
+         isValidReportCount(request.resource.data.reportCount));
+
+      // 삭제: 클라이언트에서 가능 (관리자 대시보드용)
+      // 주의: 프로덕션에서는 Firebase Admin SDK 또는 Cloud Functions 사용 권장
+      allow delete: if true;
+    }
+
+    // 통계 컬렉션 (읽기 전용)
+    match /statistics/{statId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 기본적으로 모든 다른 접근 거부
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,134 @@
+.floating-postit {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  padding: 20px 16px 16px 16px;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+
+  /* 종이 질감 */
+  background-image:
+    linear-gradient(90deg, transparent 0%, transparent calc(100% - 1px), rgba(0,0,0,0.02) calc(100% - 1px)),
+    linear-gradient(180deg, transparent 0%, transparent calc(100% - 1px), rgba(0,0,0,0.02) calc(100% - 1px));
+  background-size: 20px 20px;
+
+  /* 현실적인 그림자 */
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 3px 6px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+
+  /* 약간의 회전 */
+  transform: rotate(-1deg);
+}
+
+/* 상단 접착 부분 */
+.floating-postit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.03)
+  );
+  border-radius: 0;
+}
+
+/* 모서리 말림 효과 */
+.floating-postit::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    rgba(0, 0, 0, 0.03) 50%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.floating-postit:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.floating-postit:nth-child(3n) {
+  transform: rotate(-0.5deg);
+}
+
+.floating-postit:hover {
+  transform: rotate(0deg) scale(1.05) translateY(-5px);
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.15),
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    0 12px 24px rgba(0, 0, 0, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  z-index: 20;
+}
+
+.floating-postit-content {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  word-wrap: break-word;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  height: calc(100% - 30px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Segoe UI', 'Noto Sans KR', sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+.floating-postit-stats {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: rgba(51, 51, 51, 0.7);
+  z-index: 2;
+}
+
+.floating-postit-stats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+/* 모바일 최적화 */
+@media (max-width: 768px) {
+  .floating-postit {
+    width: 140px;
+    height: 140px;
+    padding: 16px 12px 12px 12px;
+  }
+
+  .floating-postit-content {
+    font-size: 12px;
+    height: calc(100% - 24px);
+  }
+
+  .floating-postit-stats {
+    font-size: 10px;
+    gap: 8px;
+    bottom: 8px;
+  }
+}

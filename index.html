@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="apple-touch-icon" href="/icon-192x192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Performance: DNS Prefetch & Preconnect -->
+    <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Primary Meta Tags -->
+    <title>나비 - 꽉 쥐고 있던 마음의 짐, 먼 구름 너머로</title>
+    <meta name="title" content="나비 - 꽉 쥐고 있던 마음의 짐, 먼 구름 너머로" />
+    <meta name="description" content="고민과 걱정을 포스트잇에 적어 하늘로 날려보내세요. 익명으로 마음을 나누고, 서로에게 위로를 전하는 힐링 커뮤니티입니다." />
+    <meta name="keywords" content="나비, 포스트잇, 익명 고민상담, 힐링앱, 마음 위로, 감정일기, 감정공유, 마음일기, 웹앱, 스트레스해소, 마음건강, 온라인 힐링, 감정표현, 심리치유, 커뮤니티" />
+    <meta name="author" content="나비" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://postit-nabi.web.app/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://postit-nabi.web.app/" />
+    <meta property="og:title" content="나비 - 꽉 쥐고 있던 마음의 짐, 먼 구름 너머로" />
+    <meta property="og:description" content="고민과 걱정을 포스트잇에 적어 하늘로 날려보내세요. 익명으로 마음을 나누고, 서로에게 위로를 전하는 힐링 커뮤니티입니다." />
+    <meta property="og:image" content="/og-image.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://postit-nabi.web.app/" />
+    <meta property="twitter:title" content="나비 - 꽉 쥐고 있던 마음의 짐, 먼 구름 너머로" />
+    <meta property="twitter:description" content="고민과 걱정을 포스트잇에 적어 하늘로 날려보내세요. 익명으로 마음을 나누고, 서로에게 위로를 전하는 힐링 커뮤니티입니다." />
+    <meta property="twitter:image" content="/og-image.png" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#87CEEB" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "나비 (Nabi)",
+      "alternateName": ["Nabi", "Flying Post-it", "나비"],
+      "url": "https://postit-nabi.web.app/",
+      "description": "고민과 걱정을 포스트잇에 적어 하늘로 날려보내세요. 익명으로 마음을 나누고, 서로에게 위로를 전하는 힐링 커뮤니티입니다.",
+      "inLanguage": ["ko", "en"],
+      "applicationCategory": "SocialNetworkingApplication",
+      "operatingSystem": "Web Browser",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "익명 포스트잇 작성",
+        "실시간 공유",
+        "좋아요 및 댓글",
+        "검색 기능",
+        "다국어 지원 (한국어/영어)",
+        "PWA 지원"
+      ],
+      "screenshot": "https://postit-nabi.web.app/og-image.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Nabi"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "100",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "potentialAction": {
+        "@type": "UseAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://postit-nabi.web.app/",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        }
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

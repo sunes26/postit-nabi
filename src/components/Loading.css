@@ -1,0 +1,77 @@
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.spinner {
+  display: flex;
+  gap: 12px;
+}
+
+.postit-spin {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  animation: spin-postit 1.2s ease-in-out infinite;
+}
+
+.postit-spin:nth-child(1) {
+  background: #FFE680;
+  animation-delay: 0s;
+}
+
+.postit-spin:nth-child(2) {
+  background: #FFB6C1;
+  animation-delay: 0.2s;
+}
+
+.postit-spin:nth-child(3) {
+  background: #B0E2F0;
+  animation-delay: 0.4s;
+}
+
+@keyframes spin-postit {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(-10deg);
+  }
+}
+
+.loading-message {
+  font-size: 18px;
+  font-weight: 500;
+  color: #667eea;
+  animation: pulse-text 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
